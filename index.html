@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      font-family: Arial, sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 50px 40px;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.35rem;
+      line-height: 1.5;
+      margin: 1rem 0 1.8rem;
+    }
+
+    .question {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 80px;
+    }
+
+    button {
+      font-size: 1.35rem;
+      padding: 16px 50px;
+      border: none;
+      border-radius: 999px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: #2ecc71;
+    }
+
+    #yes:hover {
+      background: #27ae60;
+      transform: scale(1.08);
+    }
+
+    #no {
+      background: #e74c3c;
+      position: relative;
+      transition: all 0.4s ease-out;
+    }
+
+    #no:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hey Rozie 👀</h1>
+    <p>
+      Since I can't ask you in person,<br>
+      I'm doing it this way
+    </p>
+    <p class="question">Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="sayYes()">Yes ♥</button>
+      <button id="no" onmouseover="moveNo()">No</button>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.body.innerHTML = `
+        <div style="
+          height: 100vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          background: linear-gradient(135deg, #ff4d6d, #ff758f);
+          color: white;
+          font-family: Arial, sans-serif;
+          text-align: center;
+          padding: 20px;
+        ">
+          <h1 style="font-size: 5.5rem; line-height: 1.1; margin-bottom: 1.5rem;">
+            Lallalalalallalalall 🥰👅👌🏼👈🏼
+          </h1>
+          <p style="font-size: 2.2rem; max-width: 800px;">
+            Cant wait to see you cutie patutie 🤸🏼‍♂️😘
+          </p>
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      if (!noBtn) return;
+
+      // Sicherheitsabstand zu den Rändern (damit der Button vollständig sichtbar bleibt)
+      const padding = 80;                    // Abstand zu Rand in Pixel
+      const buttonWidth = noBtn.offsetWidth || 160;   // ungefähre Breite falls nicht sofort verfügbar
+      const buttonHeight = noBtn.offsetHeight || 60;
+
+      const maxX = window.innerWidth - buttonWidth - padding * 2;
+      const maxY = window.innerHeight - buttonHeight - padding * 2;
+
+      // Zufällige Position innerhalb des erlaubten Bereichs
+      const x = padding + Math.random() * maxX;
+      const y = padding + Math.random() * maxY;
+
+      // Jetzt erst absolut positionieren und verschieben
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+  </script>
+
+</body>
+</html>
